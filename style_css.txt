@@ -1,0 +1,937 @@
+/* Plot Director Extension Styles (v1.0) */
+.st-plot-director-settings .stpd-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 6px 0;
+}
+
+.st-plot-director-settings .stpd-section-title {
+    font-weight: 600;
+    color: var(--SmartThemeQuoteColor, #a8c7fa);
+    margin-bottom: 2px;
+}
+
+.st-plot-director-settings .stpd-hint {
+    opacity: 0.78;
+    font-size: 0.85em;
+    line-height: 1.35;
+}
+
+.st-plot-director-settings .stpd-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.st-plot-director-settings .stpd-space-between {
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.st-plot-director-settings .stpd-row .text_pole {
+    flex: 1;
+    margin: 0;
+}
+
+.st-plot-director-settings .stpd-row .stpd-preset-select {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 170px;
+    padding: 2px 8px;
+    font-size: 0.85em;
+}
+
+.st-plot-director-settings .stpd-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.st-plot-director-settings .stpd-inline-btn {
+    align-self: flex-start;
+    width: auto;
+    padding: 4px 10px;
+}
+
+.stpd-hidden {
+    display: none !important;
+}
+
+/* In-Chat Plot Director HUD */
+#st-plot-director-hud {
+    background: var(--SmartThemeBlurTintColor, rgba(22, 24, 30, 0.88));
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.16));
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    backdrop-filter: blur(8px);
+    color: var(--SmartThemeBodyColor, #e5e7eb);
+    font-size: 0.9em;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    transition: all 0.2s ease;
+}
+
+#st-plot-director-hud .stpd-hud-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#st-plot-director-hud .stpd-hud-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    flex-wrap: wrap;
+}
+
+#st-plot-director-hud .stpd-badge {
+    font-size: 0.78em;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.2);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+#st-plot-director-hud .stpd-badge[data-status="running"] {
+    background: rgba(59, 130, 246, 0.22);
+    border-color: rgba(96, 165, 250, 0.6);
+    color: #93c5fd;
+}
+
+#st-plot-director-hud .stpd-badge[data-status="draft"] {
+    background: rgba(245, 158, 11, 0.22);
+    border-color: rgba(251, 191, 36, 0.6);
+    color: #fde68a;
+}
+
+#st-plot-director-hud .stpd-badge[data-status="done"] {
+    background: rgba(34, 197, 94, 0.22);
+    border-color: rgba(74, 222, 128, 0.6);
+    color: #86efac;
+}
+
+#st-plot-director-hud .stpd-badge[data-status="error"] {
+    background: rgba(239, 68, 68, 0.22);
+    border-color: rgba(248, 113, 113, 0.6);
+    color: #fca5a5;
+}
+
+#st-plot-director-hud .stpd-stage-pill {
+    font-size: 0.76em;
+    font-weight: 600;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: rgba(139, 92, 246, 0.22);
+    border-color: rgba(167, 139, 250, 0.5);
+    border-style: solid;
+    border-width: 1px;
+    color: #ddd6fe;
+}
+
+#st-plot-director-hud .stpd-persona-tag {
+    font-size: 0.75em;
+    font-weight: 400;
+    opacity: 0.82;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px dashed var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.22));
+}
+
+#st-plot-director-hud .stpd-hud-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+#st-plot-director-hud .stpd-hud-mode-select {
+    width: auto;
+    max-width: 120px;
+    margin: 0;
+    padding: 2px 6px;
+    height: 26px;
+    font-size: 0.82em;
+    border-radius: 6px;
+}
+
+.stpd-btn {
+    cursor: pointer;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.2));
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--SmartThemeBodyColor, #e5e7eb);
+    font-size: 0.84em;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.stpd-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.stpd-btn.stpd-btn-active {
+    border-color: var(--SmartThemeQuoteColor, #93c5fd);
+    background: rgba(147, 197, 253, 0.18);
+}
+
+.stpd-btn.stpd-btn-primary {
+    background: rgba(59, 130, 246, 0.26);
+    border-color: rgba(96, 165, 250, 0.55);
+}
+
+.stpd-btn.stpd-btn-danger {
+    background: rgba(239, 68, 68, 0.26);
+    border-color: rgba(248, 113, 113, 0.55);
+}
+
+#st-plot-director-hud .stpd-hud-body {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#st-plot-director-hud .stpd-goal-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+#st-plot-director-hud .stpd-goal-input {
+    flex: 1;
+    margin: 0;
+    font-size: 0.9em;
+    padding: 5px 8px;
+}
+
+#st-plot-director-hud .stpd-queue-drawer {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.24);
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.14));
+}
+
+#st-plot-director-hud .stpd-queue-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.82em;
+}
+
+#st-plot-director-hud .stpd-queue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 185px;
+    overflow-y: auto;
+}
+
+#st-plot-director-hud .stpd-queue-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 7px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid transparent;
+}
+
+#st-plot-director-hud .stpd-queue-item.is-active {
+    background: rgba(59, 130, 246, 0.16);
+    border-color: rgba(96, 165, 250, 0.45);
+}
+
+#st-plot-director-hud .stpd-queue-item.is-done {
+    opacity: 0.78;
+    background: rgba(34, 197, 94, 0.1);
+}
+
+#st-plot-director-hud .stpd-queue-idx {
+    font-size: 0.78em;
+    font-weight: 600;
+    min-width: 52px;
+    cursor: pointer;
+    user-select: none;
+}
+
+#st-plot-director-hud .stpd-queue-title-input {
+    flex: 1;
+    margin: 0;
+    padding: 3px 6px;
+    font-size: 0.85em;
+}
+
+#st-plot-director-hud .stpd-queue-turns-input {
+    width: 58px !important;
+    flex: 0 0 58px;
+    margin: 0;
+    padding: 3px 5px;
+    font-size: 0.82em;
+    text-align: center;
+}
+
+#st-plot-director-hud .stpd-batch-box {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 4px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.14);
+}
+
+#st-plot-director-hud .stpd-batch-box textarea {
+    margin: 0;
+    font-size: 0.83em;
+    padding: 5px 7px;
+}
+
+#st-plot-director-hud .stpd-persona-drawer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 7px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.12));
+}
+
+@media (max-width: 720px) {
+    #st-plot-director-hud .stpd-persona-drawer {
+        grid-template-columns: 1fr;
+    }
+}
+
+#st-plot-director-hud .stpd-persona-field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+#st-plot-director-hud .stpd-persona-field label {
+    font-size: 0.78em;
+    opacity: 0.85;
+    margin: 0;
+}
+
+#st-plot-director-hud .stpd-persona-field textarea {
+    margin: 0;
+    font-size: 0.84em;
+    padding: 4px 7px;
+    resize: vertical;
+}
+
+#st-plot-director-hud .stpd-progress-track {
+    width: 100%;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+#st-plot-director-hud .stpd-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #3b82f6, #22c55e);
+    transition: width 0.3s ease;
+}
+
+#st-plot-director-hud .stpd-thought-box {
+    font-size: 0.82em;
+    opacity: 0.88;
+    background: rgba(0, 0, 0, 0.24);
+    border-left: 2px solid var(--SmartThemeQuoteColor, #60a5fa);
+    padding: 5px 8px;
+    border-radius: 4px;
+    max-height: 92px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+/* Prompt Inspector Modal (v1.0) */
+dialog.stpd-modal {
+    border: none;
+    background: transparent;
+    padding: 0;
+    max-width: min(860px, 94vw);
+    width: 860px;
+    color: var(--SmartThemeBodyColor, #e5e7eb);
+}
+
+dialog.stpd-modal::backdrop {
+    background: rgba(0, 0, 0, 0.62);
+    backdrop-filter: blur(4px);
+}
+
+.stpd-modal-card {
+    background: var(--SmartThemeBlurTintColor, rgba(20, 22, 28, 0.96));
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.2));
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 86vh;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+}
+
+.stpd-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.stpd-modal-title {
+    font-weight: 600;
+    font-size: 1.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--SmartThemeQuoteColor, #93c5fd);
+}
+
+.stpd-modal-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.stpd-metric-chip {
+    font-size: 0.8em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.stpd-modal-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.stpd-modal-pre {
+    flex: 1;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.36);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--SmartThemeBodyColor, #e5e7eb);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.83em;
+    line-height: 1.48;
+    overflow: auto;
+    min-height: 240px;
+    max-height: 52vh;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.stpd-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* Preset Importer & Entry Checklist Styles (v1.0) */
+.stpd-preset-summary-box {
+    font-size: 0.84em;
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    line-height: 1.45;
+}
+
+.stpd-preset-entries-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 220px;
+    overflow-y: auto;
+    margin-top: 2px;
+}
+
+.stpd-preset-entry-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.12));
+}
+
+.stpd-preset-entry-row input[type="checkbox"] {
+    margin-top: 3px;
+}
+
+.stpd-preset-entry-info {
+    flex: 1;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.stpd-preset-entry-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 0.86em;
+}
+
+.stpd-preset-entry-snippet {
+    font-size: 0.78em;
+    opacity: 0.76;
+    line-height: 1.35;
+    word-break: break-all;
+}
+
+.stpd-conflict-tag {
+    font-size: 0.74em;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.2);
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    color: #fde68a;
+}
+
+
+/* ==========================================================================
+   v1.0 Light Novel Theater Stage (沉浸轻小说剧场全舞台接管样式)
+   ========================================================================== */
+
+/* 无损折叠原版 #chat 与 #form_sheld（节点保留在 DOM 中以确保酒馆核心脚本与 Popper 菜单绝不报错） */
+body.stpd-theater-active #sheld > #chat,
+body.stpd-theater-active #sheld > #form_sheld {
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    pointer-events: none !important;
+}
+
+/* 确保酒馆原生弹出的魔棒菜单与会话菜单浮于剧场最上层 */
+body.stpd-theater-active #options,
+body.stpd-theater-active #extensionsMenu {
+    z-index: 3600 !important;
+    pointer-events: auto !important;
+}
+
+#stpd-theater-stage {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: var(--SmartThemeBlurTintColor, rgba(17, 18, 23, 0.94));
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.12));
+    border-radius: 12px;
+    overflow: hidden;
+    color: var(--SmartThemeBodyColor, #e6e4df);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+    position: relative;
+    z-index: 35;
+}
+
+#stpd-theater-stage[data-font="serif"] .stpd-beat-prose,
+#stpd-theater-stage[data-font="serif"] .stpd-aside-mono {
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+}
+
+/* 1. 剧场顶栏 */
+.stpd-th-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 16px;
+    background: rgba(0, 0, 0, 0.26);
+    border-bottom: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.1));
+    flex-wrap: wrap;
+}
+
+.stpd-th-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.95em;
+}
+
+.stpd-th-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.stpd-th-subbar {
+    padding: 8px 16px;
+    background: rgba(0, 0, 0, 0.22);
+    border-bottom: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.1));
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 46vh;
+    overflow-y: auto;
+}
+
+/* 2. 中央轻小说书页阅读区 */
+.stpd-th-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 22px 20px 32px;
+    scroll-behavior: smooth;
+}
+
+.stpd-novel-page {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.stpd-theater-empty {
+    max-width: 520px;
+    margin: 12vh auto;
+    text-align: center;
+    opacity: 0.68;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.96em;
+}
+
+.stpd-theater-empty i {
+    font-size: 2.2em;
+    opacity: 0.65;
+}
+
+/* 轻小说单幕段落 (弱化气泡框，采用书页章节流与左侧微色线区分身份) */
+.stpd-beat {
+    padding: 10px 14px 14px 18px;
+    border-left: 2px solid rgba(148, 163, 184, 0.26);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background 0.18s ease, border-color 0.18s ease;
+    border-radius: 0 8px 8px 0;
+}
+
+.stpd-beat:hover {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.stpd-beat.is-npc {
+    border-left-color: var(--SmartThemeQuoteColor, rgba(168, 199, 250, 0.55));
+}
+
+.stpd-beat.is-protagonist {
+    border-left-color: rgba(251, 191, 36, 0.55);
+}
+
+.stpd-beat.is-companion {
+    border-left-color: rgba(167, 139, 250, 0.65);
+}
+
+.stpd-beat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    gap: 8px;
+}
+
+.stpd-beat-speaker {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.86em;
+    letter-spacing: 0.03em;
+}
+
+.stpd-beat-ornament {
+    opacity: 0.78;
+    font-size: 0.85em;
+}
+
+.stpd-beat.is-npc .stpd-beat-name {
+    font-weight: 600;
+    color: var(--SmartThemeQuoteColor, #b4d0ff);
+}
+
+.stpd-beat.is-protagonist .stpd-beat-name {
+    font-weight: 600;
+    color: #fcd34d;
+}
+
+.stpd-beat.is-companion .stpd-beat-name {
+    font-weight: 600;
+    color: #d8b4fe;
+}
+
+.stpd-beat-tag {
+    font-size: 0.74em;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    opacity: 0.85;
+}
+
+.stpd-beat-tag.is-companion {
+    background: rgba(139, 92, 246, 0.22);
+    color: #e9d5ff;
+}
+
+.stpd-beat-floor {
+    opacity: 0.42;
+    font-size: 0.82em;
+    font-family: ui-monospace, monospace;
+}
+
+.stpd-beat-tools {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0.28;
+    transition: opacity 0.15s ease;
+}
+
+.stpd-beat:hover .stpd-beat-tools {
+    opacity: 1;
+}
+
+.stpd-icon-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: inherit;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    opacity: 0.78;
+}
+
+.stpd-icon-btn:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.stpd-swipe-count {
+    font-size: 0.76em;
+    opacity: 0.75;
+    padding: 0 3px;
+}
+
+/* 台词正文与内心独白优雅双栏对照布局 */
+.stpd-beat-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.stpd-beat.has-aside .stpd-beat-grid {
+    grid-template-columns: minmax(0, 1.85fr) minmax(210px, 0.95fr);
+}
+
+@media (max-width: 780px) {
+    .stpd-beat.has-aside .stpd-beat-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.stpd-beat-prose {
+    font-size: 1.03em;
+    line-height: 1.84;
+    letter-spacing: 0.015em;
+    word-break: break-word;
+}
+
+.stpd-beat-prose p {
+    margin: 0 0 0.75em 0;
+}
+
+.stpd-beat-prose p:last-child {
+    margin-bottom: 0;
+}
+
+.stpd-beat-prose em,
+.stpd-novel-action {
+    font-style: italic;
+    opacity: 0.82;
+}
+
+.stpd-novel-quote {
+    color: var(--SmartThemeQuoteColor, #fde68a);
+    font-weight: 500;
+}
+
+.stpd-beat.is-npc .stpd-novel-quote {
+    color: var(--SmartThemeQuoteColor, #bae6fd);
+}
+
+/* 右侧内心 OS 旁注卡片 */
+.stpd-monologue-aside {
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.035);
+    border-left: 2px dashed rgba(251, 191, 36, 0.45);
+    font-size: 0.88em;
+    line-height: 1.62;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.stpd-beat.is-companion .stpd-monologue-aside {
+    border-left-color: rgba(192, 132, 252, 0.5);
+}
+
+.stpd-aside-mood {
+    font-size: 0.82em;
+    font-weight: 600;
+    opacity: 0.88;
+    color: #fde68a;
+}
+
+.stpd-beat.is-companion .stpd-aside-mood {
+    color: #e9d5ff;
+}
+
+.stpd-aside-mono {
+    margin: 0;
+    font-style: italic;
+    opacity: 0.88;
+}
+
+.stpd-aside-imp {
+    margin-top: 2px;
+    padding-top: 5px;
+    border-top: 1px dotted rgba(255, 255, 255, 0.12);
+    font-size: 0.84em;
+    opacity: 0.78;
+}
+
+/* 实时思绪酝酿舞台预览框 */
+.stpd-theater-ghost {
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: rgba(59, 130, 246, 0.09);
+    border: 1px dashed rgba(96, 165, 250, 0.4);
+    font-size: 0.88em;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.stpd-ghost-title {
+    font-weight: 600;
+    color: #93c5fd;
+}
+
+.stpd-ghost-stream {
+    opacity: 0.82;
+    font-style: italic;
+    white-space: pre-wrap;
+}
+
+/* 3. 剧场底部一体式驾驶舱 */
+.stpd-th-composer {
+    padding: 9px 16px 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border-top: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.12));
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stpd-th-quickbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.stpd-th-quick-left,
+.stpd-th-quick-right {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.stpd-th-input-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.stpd-th-textarea {
+    flex: 1;
+    margin: 0 !important;
+    padding: 8px 11px !important;
+    border-radius: 8px !important;
+    font-size: 0.94em !important;
+    line-height: 1.5 !important;
+    resize: none;
+    min-height: 44px;
+    max-height: 130px;
+}
+
+.stpd-th-send-btn {
+    padding: 0 16px !important;
+    font-weight: 600;
+}
+
+/* 原版视图右下角切回剧场悬浮胶囊 */
+.stpd-restore-pill {
+    position: fixed;
+    right: 18px;
+    bottom: 84px;
+    z-index: 2100;
+    cursor: pointer;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(96, 165, 250, 0.55);
+    background: rgba(23, 37, 84, 0.9);
+    color: #dbeafe;
+    font-size: 0.86em;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(6px);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.stpd-restore-pill:hover {
+    background: rgba(30, 58, 138, 0.96);
+}

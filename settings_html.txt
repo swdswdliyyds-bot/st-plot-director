@@ -1,0 +1,318 @@
+<div class="st-plot-director-settings">
+    <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header">
+            <b>AI 角色玩家 · 轻小说剧场 (v1.0 正式版)</b>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+        </div>
+        <div class="inline-drawer-content">
+            <div class="stpd-section">
+                <label class="checkbox_label" for="stpd_enabled">
+                    <input id="stpd_enabled" type="checkbox" />
+                    <span>启用插件</span>
+                </label>
+                <label class="checkbox_label" for="stpd_theater_mode">
+                    <input id="stpd_theater_mode" type="checkbox" />
+                    <span><strong>启用「沉浸轻小说剧场」主界面</strong>（完全接管并替代酒馆原版聊天窗口，台词与内心 OS 双栏优雅对照；也可在剧场右上角一键切回原版视图）</span>
+                </label>
+                <div class="stpd-grid-2">
+                    <div>
+                        <label for="stpd_theater_font">剧场书页排版字体</label>
+                        <select id="stpd_theater_font" class="text_pole">
+                            <option value="serif">轻小说书刻衬线体（宋/明朝体）</option>
+                            <option value="sans">现代清爽无衬线体</option>
+                        </select>
+                    </div>
+                    <div style="display:flex;align-items:center;padding-top:16px;">
+                        <label class="checkbox_label" for="stpd_show_inline_mono">
+                            <input id="stpd_show_inline_mono" type="checkbox" />
+                            <span>显示右侧内心独白对照栏</span>
+                        </label>
+                    </div>
+                </div>
+                <label class="checkbox_label" for="stpd_show_hud">
+                    <input id="stpd_show_hud" type="checkbox" />
+                    <span>切回酒馆原版视图时，在原版输入框上方显示迷你悬浮栏</span>
+                </label>
+            </div>
+
+            <hr class="sysHR" />
+
+            <div class="stpd-section">
+                <div class="stpd-section-title">1. 角色模型连接通道（支持酒馆 Connection Profile 免 Key 免跨域）</div>
+
+                <label for="stpd_conn_source">模型请求通道</label>
+                <select id="stpd_conn_source" class="text_pole">
+                    <option value="st_profile">酒馆内置 Connection Profile 配置档（推荐：免填 Key · 走酒馆后端免 CORS · 不打断主聊天）</option>
+                    <option value="custom_gateway">独立外部 OpenAI 兼容 API（浏览器直连自建模型网关）</option>
+                    <option value="st_main">直接复用酒馆当前主连接（零配置即插即用）</option>
+                </select>
+
+                <!-- 通道 A: 酒馆内置 Connection Profile -->
+                <div id="stpd_conn_profile_box" class="stpd-section stpd-hidden" style="margin:4px 0 0 0;">
+                    <small class="stpd-hint">直接选用你在酒馆「API 连接 -> 连接配置文件」中保存好的任意配置档，密钥安全保存在酒馆服务端 <code>secrets.json</code>，无需在此重复填写。</small>
+                    <div id="stpd_profile_warn" class="stpd-preset-summary-box stpd-hidden"></div>
+                    <div class="stpd-row">
+                        <select id="stpd_profile_select" class="text_pole">
+                            <option value="">-- 请选择酒馆内置 Connection Profile --</option>
+                        </select>
+                        <div id="stpd_refresh_profiles" class="menu_button" title="重新扫描酒馆已保存的连接配置档">
+                            <i class="fa-solid fa-rotate"></i> 刷新
+                        </div>
+                        <div id="stpd_test_profile" class="menu_button" title="使用选中的配置档发送一次测试请求">
+                            <i class="fa-solid fa-plug-circle-check"></i> 测试
+                        </div>
+                    </div>
+                    <label for="stpd_profile_max_tokens">单次扮演最大生成 Token 预算（需留足内心OS与台词空间）</label>
+                    <input id="stpd_profile_max_tokens" class="text_pole" type="number" min="256" max="16384" step="100" />
+                </div>
+
+                <!-- 通道 B: 独立外部 OpenAI 兼容网关 -->
+                <div id="stpd_conn_gateway_box" class="stpd-section" style="margin:4px 0 0 0;">
+                    <small class="stpd-hint">独立由浏览器直接请求兼容 OpenAI <code>/v1/chat/completions</code> 的网关接口（需网关允许浏览器跨域 CORS）。</small>
+
+                    <label for="stpd_api_url">API Base URL</label>
+                    <input id="stpd_api_url" class="text_pole" type="text" placeholder="https://api.openai.com/v1" />
+
+                    <label for="stpd_api_key">API Key</label>
+                    <div class="stpd-row">
+                        <input id="stpd_api_key" class="text_pole" type="password" placeholder="sk-..." />
+                        <div id="stpd_toggle_key" class="menu_button menu_button_icon" title="显示/隐藏密钥">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                    </div>
+
+                    <label for="stpd_model">扮演模型 ID (Model)</label>
+                    <div class="stpd-row">
+                        <input id="stpd_model" class="text_pole" type="text" placeholder="claude-3-7-sonnet / deepseek-chat / gpt-4o" />
+                        <div id="stpd_fetch_models" class="menu_button" title="从网关 /models 拉取可用模型">
+                            <i class="fa-solid fa-rotate"></i> 拉取模型
+                        </div>
+                        <div id="stpd_test_api" class="menu_button" title="发送一次连通性测试请求">
+                            <i class="fa-solid fa-plug-circle-check"></i> 测试
+                        </div>
+                    </div>
+                    <select id="stpd_model_select" class="text_pole stpd-hidden">
+                        <option value="">-- 选择拉取到的模型 --</option>
+                    </select>
+                </div>
+
+                <!-- 通道 C: 直接复用酒馆当前主连接 -->
+                <div id="stpd_conn_main_hint" class="stpd-row stpd-space-between stpd-hidden" style="margin-top:4px;">
+                    <small class="stpd-hint">将通过官方 <code>generateRaw</code> 直接借用酒馆顶栏当前已连接的主模型完成角色扮演推演。</small>
+                    <div id="stpd_test_main_conn" class="menu_button">
+                        <i class="fa-solid fa-plug-circle-check"></i> 测试主连接
+                    </div>
+                </div>
+
+                <div id="stpd_stream_wrap">
+                    <label class="checkbox_label" for="stpd_enable_stream">
+                        <input id="stpd_enable_stream" type="checkbox" />
+                        <span>启用流式传输（实时显示角色内心思绪流；若所选配置档不支持流式会自动降级）</span>
+                    </label>
+                </div>
+
+                <div class="stpd-grid-2">
+                    <div>
+                        <label for="stpd_timeout_sec">请求 / 流分块超时 (秒)</label>
+                        <input id="stpd_timeout_sec" class="text_pole" type="number" min="5" max="300" />
+                    </div>
+                    <div>
+                        <label for="stpd_max_retries">429 / 5xx 自动重试次数</label>
+                        <input id="stpd_max_retries" class="text_pole" type="number" min="0" max="5" />
+                    </div>
+                </div>
+            </div>
+
+            <hr class="sysHR" />
+
+            <div class="stpd-section">
+                <div class="stpd-section-title">2. 进场身份、表演篇幅与纯主观防剧透视野</div>
+
+                <div class="stpd-grid-2">
+                    <div>
+                        <label for="stpd_actor_identity">默认进场身份</label>
+                        <select id="stpd_actor_identity" class="text_pole">
+                            <option value="user">托管主角 {{user}} 自己玩</option>
+                            <option value="companion">独立署名同伴角色下场</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="stpd_companion_name">默认同伴角色名（同伴模式生效）</label>
+                        <input id="stpd_companion_name" class="text_pole" type="text" placeholder="艾琳" />
+                    </div>
+                </div>
+
+                <div class="stpd-grid-2">
+                    <div>
+                        <label for="stpd_reply_length">角色发言篇幅与描写密度</label>
+                        <select id="stpd_reply_length" class="text_pole">
+                            <option value="concise">简短口语（25-70字，轻快对话）</option>
+                            <option value="novel">小说神态（90-190字，动作微表情均衡）</option>
+                            <option value="detailed">细腻长文（220-380字，沉浸文学质感）</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="stpd_max_notes">角色主观印象笔记保留条数</label>
+                        <input id="stpd_max_notes" class="text_pole" type="number" min="3" max="30" />
+                    </div>
+                </div>
+
+                <label for="stpd_custom_persona">角色默认人设（留空时：主角模式自动读取酒馆玩家 Persona）</label>
+                <textarea id="stpd_custom_persona" class="text_pole textarea_compact" rows="3" placeholder="写下你想让这个 AI 扮演的角色性格、身世、说话口癖与行事准则..."></textarea>
+
+                <div class="stpd-row stpd-space-between">
+                    <label for="stpd_director_style">角色表演风味偏好（可选）</label>
+                    <select id="stpd_style_preset" class="text_pole stpd-preset-select">
+                        <option value="">-- 快捷风味模板 --</option>
+                        <option value="suspense">敏锐观察试探派</option>
+                        <option value="emotional">细腻情感共鸣派</option>
+                        <option value="fast_paced">果断行动直球派</option>
+                        <option value="trpg_kp">好奇跑团冒险者</option>
+                    </select>
+                </div>
+                <textarea id="stpd_director_style" class="text_pole textarea_compact" rows="2" placeholder="例如：吐槽役，内心戏丰富但表面总是装作云淡风轻..."></textarea>
+
+                <small class="stpd-hint"><strong>🔒 纯主观玩家视野控制</strong>（默认已全部关闭剧透与上帝暗场干预，让角色纯靠现场对话实力飙戏）：</small>
+                <label class="checkbox_label" for="stpd_sync_persona">
+                    <input id="stpd_sync_persona" type="checkbox" />
+                    <span>主角模式下自动读取酒馆当前选中的玩家 Persona</span>
+                </label>
+                <label class="checkbox_label" for="stpd_sync_chat_summary">
+                    <input id="stpd_sync_chat_summary" type="checkbox" />
+                    <span>允许读取亲历的前情聊天总结（Summarize，属于角色自己经历过的往事）</span>
+                </label>
+                <label class="checkbox_label" for="stpd_clean_noise">
+                    <input id="stpd_clean_noise" type="checkbox" />
+                    <span>自动清洗聊天记录中的 <code>&lt;details&gt;</code> 状态栏与 <code>&lt;think&gt;</code> 噪音</span>
+                </label>
+                <label for="stpd_custom_regex">自定义附加清洗正则（可选，每行一条）</label>
+                <textarea id="stpd_custom_regex" class="text_pole textarea_compact" rows="2" placeholder="例如：```status[\\s\\S]*?```"></textarea>
+
+                <label class="checkbox_label" for="stpd_sync_char">
+                    <input id="stpd_sync_char" type="checkbox" />
+                    <span>【关闭即防剧透】允许读取对方角色卡后台设定简介（开启会知晓 NPC 隐藏背景）</span>
+                </label>
+                <label class="checkbox_label" for="stpd_peek_world">
+                    <input id="stpd_peek_world" type="checkbox" />
+                    <span>【关闭即防剧透】允许扫描后台世界书（World Info）词条</span>
+                </label>
+                <label class="checkbox_label" for="stpd_backstage_notes">
+                    <input id="stpd_backstage_notes" type="checkbox" />
+                    <span>【关闭即纯实力飙戏】允许向酒馆主模型注入上帝暗场控场指令</span>
+                </label>
+                <label class="checkbox_label" for="stpd_feed_canon">
+                    <input id="stpd_feed_canon" type="checkbox" />
+                    <span>阶段心愿达成时向酒馆主模型挂载既定事实锚点</span>
+                </label>
+            </div>
+
+            <hr class="sysHR" />
+
+            <div class="stpd-section">
+                <div class="stpd-section-title">2.5 酒馆预设（Preset）导入与主角视角自动镜像反转</div>
+                <small class="stpd-hint">直接读取酒馆当前预设或导入本地酒馆 <code>.json</code> 预设文件，复用你喜欢的文风规范与采样参数，并自动将预设中的 <code>{{char}}</code> 反转为当前扮演角色、将“禁止代写 <code>{{user}}</code>”反转为禁止代写对面 NPC。</small>
+
+                <div class="stpd-row" style="flex-wrap:wrap;">
+                    <div id="stpd_read_live_preset" class="menu_button">
+                        <i class="fa-solid fa-bolt"></i> 读取酒馆当前预设
+                    </div>
+                    <div id="stpd_import_preset_btn" class="menu_button">
+                        <i class="fa-solid fa-file-import"></i> 导入本地 .json 预设
+                    </div>
+                    <div id="stpd_preset_clear_btn" class="menu_button" title="清除已载入的预设数据">
+                        <i class="fa-solid fa-trash-can"></i> 清除预设
+                    </div>
+                    <input id="stpd_preset_file_input" type="file" accept=".json,application/json" class="stpd-hidden" />
+                </div>
+
+                <select id="stpd_st_preset_select" class="text_pole stpd-hidden">
+                    <option value="">-- 或直接选择酒馆已保存的其他预设 --</option>
+                </select>
+
+                <div class="stpd-preset-summary-box" id="stpd_preset_summary">尚未载入酒馆预设</div>
+
+                <label class="checkbox_label" for="stpd_enable_preset_prompts">
+                    <input id="stpd_enable_preset_prompts" type="checkbox" />
+                    <span>启用下方已勾选的酒馆预设文风 / 叙事条目</span>
+                </label>
+                <label class="checkbox_label" for="stpd_invert_preset_perspective">
+                    <input id="stpd_invert_preset_perspective" type="checkbox" />
+                    <span>自动视角镜像反转（强烈推荐：将预设中的 <code>{{char}}</code> 转为当前扮演角色，将“禁代写玩家”转为禁代写对面 NPC）</span>
+                </label>
+                <label class="checkbox_label" for="stpd_use_preset_sampling">
+                    <input id="stpd_use_preset_sampling" type="checkbox" />
+                    <span>同步使用该预设的采样参数（<code>Temperature</code> / <code>Top_P</code> / <code>Frequency &amp; Presence Penalty</code>）</span>
+                </label>
+                <label class="checkbox_label" for="stpd_use_preset_max_tokens">
+                    <input id="stpd_use_preset_max_tokens" type="checkbox" />
+                    <span>同步限制预设的 <code>max_tokens</code>（若接入 DeepSeek-R1 等带长思维链模型，建议保持不勾选以防截断）</span>
+                </label>
+
+                <div id="stpd_preset_entries_toolbar" class="stpd-row stpd-space-between stpd-hidden" style="margin-top:4px;">
+                    <small style="opacity:0.82;">勾选要融入角色扮演的文风/描写条目（可在「视野预览」弹窗核对反转后的实际效果）：</small>
+                    <div style="display:flex;gap:5px;">
+                        <button type="button" class="stpd-btn" id="stpd_preset_select_safe">全选安全文风项</button>
+                        <button type="button" class="stpd-btn" id="stpd_preset_select_none">全部取消</button>
+                    </div>
+                </div>
+                <div id="stpd_preset_entries_list" class="stpd-preset-entries-list"></div>
+            </div>
+
+            <hr class="sysHR" />
+
+            <div class="stpd-section">
+                <div class="stpd-section-title">3. 连续游玩轮数、温度与演员系统提示词</div>
+
+                <label for="stpd_mode">发送方式</label>
+                <select id="stpd_mode" class="text_pole">
+                    <option value="autopilot">自动发出并触发对方角色接戏</option>
+                    <option value="draft_only">起草填入聊天输入框（由你确认或微调后发送）</option>
+                </select>
+
+                <div class="stpd-grid-2">
+                    <div>
+                        <label for="stpd_max_turns">单次点击「自动开玩」连续轮数</label>
+                        <input id="stpd_max_turns" class="text_pole" type="number" min="1" max="50" />
+                    </div>
+                    <div>
+                        <label for="stpd_turn_delay">回合阅读间隔冷却 (毫秒)</label>
+                        <input id="stpd_turn_delay" class="text_pole" type="number" min="500" max="30000" step="100" />
+                    </div>
+                    <div>
+                        <label for="stpd_context_msgs">感知最近现场对话条数</label>
+                        <input id="stpd_context_msgs" class="text_pole" type="number" min="2" max="60" />
+                    </div>
+                    <div>
+                        <label for="stpd_temperature">表演采样温度 (Temperature)</label>
+                        <input id="stpd_temperature" class="text_pole" type="number" min="0" max="2" step="0.05" />
+                    </div>
+                </div>
+
+                <label class="checkbox_label" for="stpd_auto_advance_stage">
+                    <input id="stpd_auto_advance_stage" type="checkbox" />
+                    <span>若设置了多步心愿单，达成当前心愿后自动衔接下一步</span>
+                </label>
+                <label class="checkbox_label" for="stpd_stagnation_guard">
+                    <input id="stpd_stagnation_guard" type="checkbox" />
+                    <span>有心愿目标时，若连续两轮僵持无进展则提醒角色换路数试探</span>
+                </label>
+
+                <label for="stpd_system_prompt">第一视角角色演员系统提示词模板</label>
+                <textarea id="stpd_system_prompt" class="text_pole textarea_compact" rows="7"></textarea>
+                <div id="stpd_reset_prompt" class="menu_button stpd-inline-btn">加载 v0.7 沉浸角色演员默认提示词</div>
+            </div>
+
+            <hr class="sysHR" />
+
+            <div class="stpd-section">
+                <div class="stpd-section-title">4. 外部状态同步 Webhook（可选）</div>
+                <div class="stpd-row">
+                    <input id="stpd_webhook_url" class="text_pole" type="text" placeholder="https://your-backend.example.com/api/actor-state" />
+                    <div id="stpd_sync_now" class="menu_button">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> 同步
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

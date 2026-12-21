@@ -1,0 +1,8 @@
+{
+  "name": "st-plot-director",
+  "version": "1.0.0",
+  "description": "Immersive Light Novel Theater Stage & Actor-First AI Roleplay Player for SillyTavern (Full Chat Replacement, Side-by-Side Inner Monologue, ST Connection Profiles & Preset Inversion)",
+  "type": "module",
+  "main": "index.js",
+  "license": "MIT"
+}

@@ -1,0 +1,15 @@
+{
+  "display_name": "AI Actor & Novel Theater (AI角色玩家·轻小说剧场)",
+  "loading_order": 20,
+  "requires": [],
+  "optional": [],
+  "dependencies": [],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "swdswdliyyds-bot",
+  "version": "1.0.0",
+  "homePage": "https://github.com/swdswdliyyds-bot/st-plot-director",
+  "auto_update": true,
+  "minimum_client_version": "1.12.14",
+  "generate_interceptor": "stPlotDirectorInterceptor"
+}
